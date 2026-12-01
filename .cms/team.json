@@ -1,0 +1,24 @@
+{
+	"members": [
+		{
+			"id": "2643e5daa8cda17b8cd26dcf",
+			"name": "0samudiame",
+			"role": "owner",
+			"createdAt": "2026-12-01T13:00:52.637Z",
+			"passkeys": [
+				{
+					"id": "Tq-2YLlc_dbXoghhHlOr4NIPKro",
+					"publicKey": "pQECAyYgASFYIDNWQcD3Koi3CUm8j9jTzjTqrY20A9flIoI4sP37EQRMIlggVK9KXKcWbrGPgu9Z4PirN0ODnKbiSoBKT3hbZ4odhKM",
+					"counter": 0,
+					"transports": [
+						"hybrid",
+						"internal"
+					],
+					"createdAt": "2026-12-01T13:00:52.637Z",
+					"lastUsedAt": "2026-12-01T13:00:52.637Z"
+				}
+			]
+		}
+	],
+	"invites": []
+}
