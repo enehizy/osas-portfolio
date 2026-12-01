@@ -1,0 +1,11 @@
+{
+	"name": "Transact",
+	"kind": "mobile",
+	"order": 1,
+	"description": "Fintech mobile application for secure financial transactions and account management.",
+	"technologies": ["React Native", "Expo", "TypeScript"],
+	"image": "/images/uploads/transact.jpg",
+	"imageFraming": "100 50 50",
+	"video": "/images/uploads/transact.mp4",
+	"visitUrl": ""
+}

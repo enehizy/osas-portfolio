@@ -1,0 +1,6 @@
+{
+	"title": "Web Development",
+	"order": 1,
+	"icon": "globe",
+	"description": "Building responsive, high-performance web applications with React and TypeScript, seamlessly engineered to consume complex backend APIs, handle real-time state, and process dynamic data workflows."
+}

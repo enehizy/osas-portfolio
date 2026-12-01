@@ -1,0 +1,395 @@
+# Sveltia CMS configuration (pinned version: see ADMIN_CMS_VERSION in src/lib/server/cms/page.ts).
+# Served to signed-in editors only, from /admin/config.yml; the server adds `api_root`.
+# Sveltia rejects unknown keys: check new options against that version's schema.
+#
+# Adding content? 1) add the field here, 2) read it in src/lib/content.svelte.ts,
+# 3) use it in a component. New collection/file: also add it to PREVIEW_KEYS (content loader)
+# and PREVIEW_NAMES (static/admin/cms.js).
+
+backend:
+  name: github
+  repo: enehizy/osas-portfolio
+  branch: main
+  commit_messages:
+    create: 'CMS: add {{collection}} “{{slug}}”'
+    update: 'CMS: update {{collection}} “{{slug}}”'
+    delete: 'CMS: delete {{collection}} “{{slug}}”'
+    uploadMedia: 'CMS: upload “{{path}}”'
+    deleteMedia: 'CMS: delete “{{path}}”'
+
+app_title: Osamudiame Enehizena · Content
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  # --- Everyday content --------------------------------------------------------------------
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: work
+    description: The apps in the “Web Applications” and “Mobile Applications” slideshows on the home page.
+    folder: src/content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{slug}}'
+    summary: '{{name}} · {{kind}}'
+    sortable_fields: [order, name]
+    view_filters:
+      - label: Web apps
+        field: kind
+        pattern: web
+      - label: Mobile apps
+        field: kind
+        pattern: mobile
+    fields:
+      - name: name
+        label: Project name
+        widget: string
+        hint: The big title next to the screenshot.
+      - name: kind
+        label: Show in
+        widget: select
+        default: web
+        options:
+          - label: Web Applications
+            value: web
+          - label: Mobile Applications
+            value: mobile
+        hint: Which slideshow this project appears in.
+      - name: order
+        label: Position
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: Lower numbers come first in the slideshow (1 = first).
+      - name: description
+        label: Description
+        widget: text
+        hint: One or two sentences about what the app does.
+      - name: technologies
+        label: Technologies
+        label_singular: technology
+        widget: list
+        field:
+          name: technology
+          label: Technology
+          widget: string
+        hint: Shown as small tags, e.g. React, TypeScript.
+      - name: image
+        label: Screenshot
+        widget: image
+        hint: Wide screenshots work best on web apps; a phone screenshot for mobile apps.
+      - name: imageFraming
+        label: Screenshot framing
+        widget: framing
+        required: false
+        hint: Tap the part of the screenshot that must stay visible, and zoom if needed.
+      - name: video
+        label: Demo video
+        widget: file
+        required: false
+        accept: video/*
+        hint: Optional. Adds a play button over the screenshot. Keep it short (under 20 MB).
+      - name: visitUrl
+        label: Live website link
+        widget: string
+        type: url
+        required: false
+        hint: Optional. Adds a globe button that opens the live app, e.g. https://my-app.vercel.app/
+
+  - name: services
+    label: Services
+    label_singular: Service
+    icon: design_services
+    description: The numbered list of what you offer, under “Services”.
+    folder: src/content/services
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{slug}}'
+    summary: '{{order}}. {{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: Short, e.g. “Web Development”.
+      - name: order
+        label: Position
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: Lower numbers come first (1 = top of the list).
+      - name: icon
+        label: Icon
+        widget: select
+        default: globe
+        options:
+          - label: Globe (web)
+            value: globe
+          - label: Phone (mobile)
+            value: smartphone
+          - label: Lightning (real-time, speed)
+            value: zap
+          - label: Plug (integrations)
+            value: plug
+          - label: Code
+            value: code
+          - label: Layers
+            value: layers
+          - label: Server
+            value: server
+        hint: The small icon on the right of the row.
+      - name: description
+        label: Description
+        widget: text
+        hint: Two or three sentences.
+
+  - name: skills
+    label: Skills
+    label_singular: Skill
+    icon: psychology
+    description: The logos that scroll across the “Technical Skills” section.
+    folder: src/content/skills
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{slug}}'
+    summary: '{{order}}. {{name}}'
+    sortable_fields: [order, name]
+    fields:
+      - name: name
+        label: Skill name
+        widget: string
+        hint: Shown next to the logo, e.g. “TypeScript”.
+      - name: order
+        label: Position
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: Lower numbers come first.
+      - name: logo
+        label: Logo
+        widget: image
+        required: false
+        hint: Upload a square logo, or paste a link to one (devicon.dev has most tech logos).
+
+  # --- Pages -------------------------------------------------------------------------------
+  - name: pages
+    label: Pages
+    icon: description
+    description: Headings and text on the home page and the “page not found” page.
+    files:
+      - name: home
+        label: Home page
+        icon: home
+        file: src/content/pages/home.json
+        fields:
+          - name: hero
+            label: Top of the page
+            widget: object
+            collapsed: true
+            fields:
+              - name: heroImage
+                label: Photo
+                widget: image
+                required: false
+                hint: The wide photo at the very top.
+              - name: heroImageFraming
+                label: Photo framing
+                widget: framing
+                required: false
+                hint: Tap the part of the photo that must stay visible (e.g. your face), and zoom if needed.
+              - name: heroImageAlt
+                label: Photo description
+                widget: string
+                required: false
+                hint: For screen readers and search engines, e.g. “Osamudiame smiling at his desk”.
+              - name: heroEyebrow
+                label: Small line above the name
+                widget: string
+                required: false
+                hint: e.g. “Frontend Engineer”.
+              - name: heroHeading
+                label: Main heading
+                widget: string
+                hint: The biggest text on the page.
+              - name: heroSubheading
+                label: Line under the heading
+                widget: string
+                required: false
+              - name: heroIntro
+                label: Intro paragraph
+                widget: text
+                required: false
+                hint: A short introduction under the heading.
+          - name: servicesSection
+            label: Services section
+            widget: object
+            collapsed: true
+            fields:
+              - name: servicesHeading
+                label: Heading
+                widget: string
+              - name: servicesCountLabel
+                label: Word after the number of services
+                widget: string
+                required: false
+                hint: Shown top-right, e.g. “4 Offerings”. The number is counted for you.
+          - name: projectsSection
+            label: Project slideshows
+            widget: object
+            collapsed: true
+            fields:
+              - name: webProjectsHeading
+                label: Web slideshow heading
+                widget: string
+              - name: webProjectLabel
+                label: Small label on each web project
+                widget: string
+                hint: e.g. “Web Application”.
+              - name: mobileProjectsHeading
+                label: Mobile slideshow heading
+                widget: string
+              - name: mobileProjectLabel
+                label: Small label on each mobile project
+                widget: string
+                hint: e.g. “Mobile Application”.
+              - name: technologiesLabel
+                label: Label above the technology tags
+                widget: string
+          - name: skillsSection
+            label: Skills section
+            widget: object
+            collapsed: true
+            fields:
+              - name: skillsHeading
+                label: Heading
+                widget: string
+          - name: aboutSection
+            label: About section
+            widget: object
+            collapsed: true
+            fields:
+              - name: aboutHeading
+                label: Heading
+                widget: string
+              - name: aboutParagraphs
+                label: Paragraphs
+                label_singular: paragraph
+                widget: list
+                field:
+                  name: paragraph
+                  label: Paragraph
+                  widget: text
+                hint: Each item is one paragraph. Drag to reorder.
+          - name: contactSection
+            label: Contact section (black area)
+            widget: object
+            collapsed: true
+            fields:
+              - name: contactHeading
+                label: Heading
+                widget: string
+              - name: contactText
+                label: Text
+                widget: text
+                required: false
+              - name: contactEmailButtonLabel
+                label: E-mail button text
+                widget: string
+                hint: The button opens an e-mail to the address in Site settings.
+              - name: contactGithubButtonLabel
+                label: GitHub button text
+                widget: string
+                hint: The button opens the GitHub link in Site settings.
+
+      - name: not-found
+        label: Page not found (404)
+        icon: error
+        file: src/content/pages/not-found.json
+        fields:
+          - name: notFoundHeading
+            label: Heading
+            widget: string
+          - name: notFoundMessage
+            label: Message
+            widget: text
+            hint: Line breaks are kept.
+          - name: notFoundButtonLabel
+            label: Button text
+            widget: string
+            hint: The button takes visitors back to the home page.
+
+  # --- Setup -------------------------------------------------------------------------------
+  - name: settings
+    label: Site settings
+    icon: settings
+    description: Your name, browser tab title, e-mail, social links and footer.
+    files:
+      - name: site
+        label: Site settings
+        icon: settings
+        file: src/content/settings/site.json
+        fields:
+          - name: identity
+            label: Name and title
+            widget: object
+            collapsed: true
+            fields:
+              - name: siteName
+                label: Name in the top bar
+                widget: string
+              - name: pageTitle
+                label: Browser tab title
+                widget: string
+                hint: Also what search engines show as the page title.
+          - name: links
+            label: E-mail and social links
+            widget: object
+            collapsed: true
+            fields:
+              - name: email
+                label: E-mail address
+                widget: string
+                type: email
+                required: false
+                hint: Used by the envelope icon and the e-mail button. Leave empty to hide them.
+              - name: githubUrl
+                label: GitHub link
+                widget: string
+                type: url
+                required: false
+                hint: Leave empty to hide the GitHub icon and button.
+              - name: twitterUrl
+                label: X / Twitter link
+                widget: string
+                type: url
+                required: false
+                hint: Leave empty to hide the icon.
+              - name: linkedinUrl
+                label: LinkedIn link
+                widget: string
+                type: url
+                required: false
+                hint: Leave empty to hide the icon.
+          - name: footer
+            label: Footer
+            widget: object
+            collapsed: true
+            fields:
+              - name: footerText
+                label: Footer text
+                widget: string
+                required: false
+                hint: The small line at the very bottom, e.g. “© 2025 …”.

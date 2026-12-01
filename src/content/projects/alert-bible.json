@@ -1,0 +1,11 @@
+{
+	"name": "Alert Bible",
+	"kind": "mobile",
+	"order": 3,
+	"description": "Bible App that Give Schedulled notifications of bible playlist.",
+	"technologies": ["React Native", "Expo", "TypeScript"],
+	"image": "/images/uploads/bible.jpg",
+	"imageFraming": "100 50 50",
+	"video": "/images/uploads/bible.mp4",
+	"visitUrl": ""
+}

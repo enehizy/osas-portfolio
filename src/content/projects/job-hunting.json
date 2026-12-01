@@ -1,0 +1,11 @@
+{
+	"name": "Job Hunting App",
+	"kind": "mobile",
+	"order": 2,
+	"description": "Comprehensive job search platform connecting candidates with opportunities in tech industry.",
+	"technologies": ["React Native", "Expo", "TypeScript"],
+	"image": "/images/uploads/job-hunting.png",
+	"imageFraming": "100 50 50",
+	"video": "/images/uploads/job-hunting-app.mp4",
+	"visitUrl": ""
+}

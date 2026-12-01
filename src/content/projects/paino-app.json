@@ -1,0 +1,11 @@
+{
+	"name": "Paino Web App",
+	"kind": "web",
+	"order": 2,
+	"description": "Play the Paino omline",
+	"technologies": ["Reacte", "TypeScript", "CSS"],
+	"image": "/images/uploads/paino-app.png",
+	"imageFraming": "100 50 50",
+	"video": "",
+	"visitUrl": "https://paino-xc29.vercel.app/"
+}

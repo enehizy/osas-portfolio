@@ -32,3 +32,5 @@ build
 .env.*
 !.env.example
 vite.config.*.timestamp-*
+.data
+*.pem

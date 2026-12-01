@@ -1,0 +1,11 @@
+{
+	"name": "Osas Video Call",
+	"kind": "web",
+	"order": 1,
+	"description": "Real-time video calling application built with WebRTC and WebSockets for seamless peer-to-peer communication.",
+	"technologies": ["HTML", "CSS", "TypeScript", "WebSockets", "Node.js", "WebRTC"],
+	"image": "/images/uploads/video-call-app.png",
+	"imageFraming": "100 50 50",
+	"video": "",
+	"visitUrl": "https://openc-signalling-server.onrender.com/"
+}

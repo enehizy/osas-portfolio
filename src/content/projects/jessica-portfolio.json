@@ -1,0 +1,11 @@
+{
+	"name": "Jessica-s Porfolio",
+	"kind": "web",
+	"order": 4,
+	"description": "Porfolio for a  Professional product Designer",
+	"technologies": ["Svelte", "TypeScript", "CSS"],
+	"image": "/images/uploads/jessica-porfolio.png",
+	"imageFraming": "100 50 50",
+	"video": "",
+	"visitUrl": "https://jessicatepu-portfolio.vercel.app/"
+}

@@ -8,8 +8,4 @@
 	onMount(theme.sync);
 </script>
 
-<svelte:head>
-	<title>Osamudiame Enehizena</title>
-</svelte:head>
-
 {@render children()}

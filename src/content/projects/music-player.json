@@ -1,0 +1,11 @@
+{
+	"name": "Sound Aura",
+	"kind": "web",
+	"order": 3,
+	"description": "Modern music player application integrated with Spotify API for streaming and playlist management.",
+	"technologies": ["React", "Spotify API", "TypeScript", "CSS"],
+	"image": "/images/uploads/sound-aura.png",
+	"imageFraming": "100 50 50",
+	"video": "",
+	"visitUrl": "https://enehizy-music-player.vercel.app/"
+}

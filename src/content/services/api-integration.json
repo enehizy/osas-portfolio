@@ -1,0 +1,6 @@
+{
+	"title": "API Integration",
+	"order": 4,
+	"icon": "plug",
+	"description": "Architecting seamless data layers to connect your app with custom REST/GraphQL endpoints, secure fintech payment gateways, Web3 smart contracts, and third-party ecosystems like Spotify."
+}
