@@ -1,12 +1,14 @@
 {
 	"hero": {
 		"heroImage": "/images/uploads/osas-hero.jpg",
-		"heroImageFraming": "100 50 50",
+		"heroImageFraming": "100 53 30",
 		"heroImageAlt": "Osamudiame Enehizena",
 		"heroEyebrow": "Frontend Engineer",
 		"heroHeading": "Hi, I am Osamudiame Enehizena",
 		"heroSubheading": "React and React Native Developer",
-		"heroIntro": "Osamudiame Enehizena is a React & React Native Engineer Building high-performance digital experiences for fintech and real-time platforms. 3 years of crafting clean, scalable code and user-centered infrastructure from the client to the server."
+		"heroIntro": "Osamudiame Enehizena is a React & React Native Engineer Building high-performance digital experiences for fintech and real-time platforms. 3 years of crafting clean, scalable code and user-centered infrastructure from the client to the server.",
+		"heroProjectsButtonLabel": "View projects",
+		"heroContactButtonLabel": "Open a channel"
 	},
 	"servicesSection": {
 		"servicesHeading": "Services",
@@ -35,5 +37,21 @@
 		"contactText": "I'm always interested in hearing about new projects and opportunities. Feel free to reach out!",
 		"contactEmailButtonLabel": "Send Email",
 		"contactGithubButtonLabel": "GitHub"
+	},
+	"hudSection": {
+		"statusLabel": "Systems online",
+		"servicesAccent": "サービス",
+		"webAccent": "ウェブ",
+		"mobileAccent": "モバイル",
+		"skillsAccent": "スキル",
+		"aboutAccent": "プロフィール",
+		"contactAccent": "コンタクト"
+	},
+	"listsSection": {
+		"servicesVisible": 2,
+		"webVisible": 2,
+		"mobileVisible": 3,
+		"showAllLabel": "Show all",
+		"showLessLabel": "Show less"
 	}
 }

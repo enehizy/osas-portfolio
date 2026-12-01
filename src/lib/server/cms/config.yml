@@ -188,7 +188,7 @@ collections:
   - name: pages
     label: Pages
     icon: description
-    description: Headings and text on the home page and the “page not found” page.
+    description: Headings and text on the home page, your CV, and the “page not found” page.
     files:
       - name: home
         label: Home page
@@ -233,6 +233,16 @@ collections:
                 widget: text
                 required: false
                 hint: A short introduction under the heading.
+              - name: heroProjectsButtonLabel
+                label: Projects button text
+                widget: string
+                required: false
+                hint: Scrolls down to your projects. Leave empty to hide the button.
+              - name: heroContactButtonLabel
+                label: Contact button text
+                widget: string
+                required: false
+                hint: Opens an e-mail to the address in Site settings. Leave empty to hide it.
           - name: servicesSection
             label: Services section
             widget: object
@@ -313,6 +323,119 @@ collections:
                 label: GitHub button text
                 widget: string
                 hint: The button opens the GitHub link in Site settings.
+
+          - name: listsSection
+            label: Show all / show less
+            widget: object
+            collapsed: true
+            fields:
+              - name: servicesVisible
+                label: Services shown before “Show all”
+                widget: number
+                value_type: int
+                min: 0
+                default: 2
+                hint: 0 shows them all, with no button.
+              - name: webVisible
+                label: Web projects shown before “Show all”
+                widget: number
+                value_type: int
+                min: 0
+                default: 2
+                hint: 0 shows them all, with no button.
+              - name: mobileVisible
+                label: Mobile projects shown before “Show all”
+                widget: number
+                value_type: int
+                min: 0
+                default: 3
+                hint: 0 shows them all, with no button.
+              - name: showAllLabel
+                label: “Show all” button text
+                widget: string
+                hint: The number of items is added after it, e.g. “Show all (4)”.
+              - name: showLessLabel
+                label: “Show less” button text
+                widget: string
+          - name: hudSection
+            label: Sci-fi touches
+            widget: object
+            collapsed: true
+            fields:
+              - name: statusLabel
+                label: Status light text
+                widget: string
+                required: false
+                hint: Next to the green blinking light in the top bar, e.g. “Systems online”.
+              - name: servicesAccent
+                label: Small label by “Services”
+                widget: string
+                required: false
+                hint: The small Japanese-style labels by each heading, e.g. サービス. Leave any empty to hide it.
+              - name: webAccent
+                label: Small label by the web slideshow
+                widget: string
+                required: false
+              - name: mobileAccent
+                label: Small label by the mobile slideshow
+                widget: string
+                required: false
+              - name: skillsAccent
+                label: Small label by “Skills”
+                widget: string
+                required: false
+              - name: aboutAccent
+                label: Small label by “About”
+                widget: string
+                required: false
+              - name: contactAccent
+                label: Small label by the contact heading
+                widget: string
+                required: false
+
+      - name: cv
+        label: CV
+        icon: badge
+        file: src/content/pages/cv.json
+        fields:
+          - name: cvFile
+            label: CV file (PDF)
+            widget: file
+            required: false
+            accept: application/pdf,.pdf
+            hint: Upload your latest CV as a PDF. Replacing it here updates the CV page and every CV button. Leave empty to hide them.
+          - name: cvUpdated
+            label: Last updated
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+            required: false
+            hint: Shown on the CV page so visitors know it's current.
+          - name: cvHeading
+            label: CV page heading
+            widget: string
+          - name: cvIntro
+            label: CV page intro
+            widget: text
+            required: false
+          - name: cvNavLabel
+            label: Top bar link text
+            widget: string
+            hint: The short link in the top bar, e.g. “CV”.
+          - name: cvButtonLabel
+            label: Button text on the home page
+            widget: string
+            hint: Shown at the top of the home page and in the contact section, e.g. “View CV”.
+          - name: cvDownloadLabel
+            label: Download button text
+            widget: string
+          - name: cvOpenLabel
+            label: Open-in-new-tab button text
+            widget: string
+          - name: cvUpdatedLabel
+            label: Text before the date
+            widget: string
+            hint: e.g. “Last updated”.
 
       - name: not-found
         label: Page not found (404)
