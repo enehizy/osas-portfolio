@@ -1,11 +1,11 @@
 {
-	"cvFile": "",
-	"cvUpdated": "",
-	"cvHeading": "Curriculum Vitae",
-	"cvIntro": "My latest CV: experience, projects and skills in one place.",
-	"cvNavLabel": "CV",
-	"cvButtonLabel": "View CV",
-	"cvDownloadLabel": "Download PDF",
-	"cvOpenLabel": "Open in new tab",
-	"cvUpdatedLabel": "Last updated"
+  "cvFile": "/images/uploads/Osamudiame Enehizena - Frontend Engineer - Resume (1).pdf",
+  "cvUpdated": "",
+  "cvHeading": "Curriculum Vitae",
+  "cvIntro": "My latest CV: experience, projects and skills in one place.",
+  "cvNavLabel": "CV",
+  "cvButtonLabel": "View CV",
+  "cvDownloadLabel": "Download PDF",
+  "cvOpenLabel": "Open in new tab",
+  "cvUpdatedLabel": "Last updated"
 }
