@@ -81,7 +81,7 @@
 	 * Keep PREVIEW_NAMES in sync with PREVIEW_KEYS in src/lib/content.svelte.ts.
 	 * ---------------------------------------------------------------------------------------- */
 
-	var PREVIEW_NAMES = ['projects', 'services', 'skills', 'home', 'not-found', 'site'];
+	var PREVIEW_NAMES = ['projects', 'services', 'skills', 'home', 'cv', 'not-found', 'site'];
 
 	function makePreview(key) {
 		return function SitePreview(props) {

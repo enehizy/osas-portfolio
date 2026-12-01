@@ -4,11 +4,11 @@
 	import Header from '#lib/components/site/Header.svelte';
 	import HomePage from '#lib/components/site/HomePage.svelte';
 	import NotFoundPage from '#lib/components/site/NotFoundPage.svelte';
+	import CvPage from '#lib/components/site/CvPage.svelte';
 	import { applyPreview } from '#lib/content.svelte.ts';
 	import { scrollToChange } from '#lib/admin/preview.ts';
 
 	let { data } = $props();
-	let focusProjectId = $state<string>();
 
 	onMount(() => {
 		let previous: unknown;
@@ -25,7 +25,6 @@
 
 			applyPreview(data.key, message.slug ?? '', message.data);
 			document.documentElement.classList.toggle('dark', message.theme === 'dark');
-			if (data.key === 'projects') focusProjectId = message.slug || '__draft__';
 
 			await tick();
 			requestAnimationFrame(() => scrollToChange(previous, message.data));
@@ -58,9 +57,13 @@
 {#if data.key === 'not-found'}
 	<NotFoundPage />
 {:else}
-	<div class="min-h-screen bg-background text-foreground dark:bg-slate-950 dark:text-white">
-		<Header />
-		<HomePage {focusProjectId} />
-		<Footer />
-	</div>
+	<Header />
+	<main>
+		{#if data.key === 'cv'}
+			<CvPage />
+		{:else}
+			<HomePage expandAll />
+		{/if}
+	</main>
+	<Footer />
 {/if}

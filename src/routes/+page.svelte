@@ -7,10 +7,11 @@
 
 <svelte:head>
 	<title>{content.site.pageTitle}</title>
+	{#if content.home.heroIntro}<meta name="description" content={content.home.heroIntro} />{/if}
 </svelte:head>
 
-<div class="min-h-screen bg-background text-foreground dark:bg-slate-950 dark:text-white">
-	<Header />
+<Header />
+<main>
 	<HomePage />
-	<Footer />
-</div>
+</main>
+<Footer />

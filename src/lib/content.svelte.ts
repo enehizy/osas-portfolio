@@ -28,6 +28,7 @@ const raw = {
 	notFound: glob(
 		import.meta.glob('/src/content/pages/not-found.json', { eager: true, import: 'default' })
 	)['not-found'],
+	cv: glob(import.meta.glob('/src/content/pages/cv.json', { eager: true, import: 'default' })).cv,
 	projects: glob(
 		import.meta.glob('/src/content/projects/*.json', { eager: true, import: 'default' })
 	),
@@ -138,6 +139,20 @@ function buildHome(data: unknown) {
 		heroHeading: str(d.heroHeading),
 		heroSubheading: str(d.heroSubheading),
 		heroIntro: str(d.heroIntro),
+		heroProjectsButtonLabel: str(d.heroProjectsButtonLabel),
+		heroContactButtonLabel: str(d.heroContactButtonLabel),
+		statusLabel: str(d.statusLabel),
+		servicesVisible: Math.max(0, Math.floor(num(d.servicesVisible, 0))),
+		webVisible: Math.max(0, Math.floor(num(d.webVisible, 0))),
+		mobileVisible: Math.max(0, Math.floor(num(d.mobileVisible, 0))),
+		showAllLabel: str(d.showAllLabel, 'Show all'),
+		showLessLabel: str(d.showLessLabel, 'Show less'),
+		servicesAccent: str(d.servicesAccent),
+		webAccent: str(d.webAccent),
+		mobileAccent: str(d.mobileAccent),
+		skillsAccent: str(d.skillsAccent),
+		aboutAccent: str(d.aboutAccent),
+		contactAccent: str(d.contactAccent),
 		servicesHeading: str(d.servicesHeading, 'Services'),
 		servicesCountLabel: str(d.servicesCountLabel),
 		webProjectsHeading: str(d.webProjectsHeading, 'Web Applications'),
@@ -161,6 +176,25 @@ function buildNotFound(data: unknown) {
 		heading: str(d.notFoundHeading, 'Page Not Found'),
 		message: str(d.notFoundMessage),
 		buttonLabel: str(d.notFoundButtonLabel, 'Go Home')
+	};
+}
+
+function buildCv(data: unknown) {
+	const d = flatten(data);
+	const updated = str(d.cvUpdated);
+	const date = /^\d{4}-\d{2}-\d{2}/.test(updated)
+		? new Date(`${updated.slice(0, 10)}T00:00:00Z`)
+		: null;
+	return {
+		file: cleanUrl(d.cvFile),
+		updated: date && !Number.isNaN(date.getTime()) ? updated.slice(0, 10) : '',
+		heading: str(d.cvHeading, 'Curriculum Vitae'),
+		intro: str(d.cvIntro),
+		navLabel: str(d.cvNavLabel, 'CV'),
+		buttonLabel: str(d.cvButtonLabel, 'View CV'),
+		downloadLabel: str(d.cvDownloadLabel, 'Download PDF'),
+		openLabel: str(d.cvOpenLabel, 'Open in new tab'),
+		updatedLabel: str(d.cvUpdatedLabel, 'Last updated')
 	};
 }
 
@@ -269,6 +303,7 @@ export const content = $state({
 	site: buildSite(raw.site),
 	home: buildHome(raw.home),
 	notFound: buildNotFound(raw.notFound),
+	cv: buildCv(raw.cv),
 	projects: buildProjects(raw.projects),
 	services: buildServices(raw.services),
 	skills: buildSkills(raw.skills)
@@ -278,6 +313,7 @@ export const content = $state({
 export const PREVIEW_KEYS = [
 	'site',
 	'home',
+	'cv',
 	'not-found',
 	'projects',
 	'services',
@@ -301,6 +337,9 @@ export function applyPreview(key: PreviewKey, slug: string, draft: unknown) {
 			break;
 		case 'not-found':
 			content.notFound = buildNotFound(entry);
+			break;
+		case 'cv':
+			content.cv = buildCv(entry);
 			break;
 		case 'projects':
 			content.projects = buildProjects({ ...raw.projects, [id]: entry });
