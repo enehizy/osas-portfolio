@@ -1,7 +1,7 @@
 {
 	"name": "Jessica-s Porfolio",
 	"kind": "web",
-	"order": 4,
+	"order": 3,
 	"description": "Porfolio for a  Professional product Designer",
 	"technologies": ["Svelte", "TypeScript", "CSS"],
 	"image": "/images/uploads/jessica-porfolio.png",
