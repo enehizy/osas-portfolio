@@ -1,7 +1,7 @@
 {
 	"name": "Hope FC Academy",
 	"kind": "web",
-	"order": 5,
+	"order": 4,
 	"description": "Website for a youth football academy in Jeddo Okpe, Delta State, with trial booking via WhatsApp, training info and player profiles.",
 	"technologies": ["HTML", "CSS", "JavaScript", "Vite"],
 	"image": "/images/uploads/hope-fc.jpg",
