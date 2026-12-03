@@ -4,7 +4,7 @@
 	"order": 1,
 	"description": "Fintech mobile application for secure financial transactions and account management.",
 	"technologies": ["React Native", "Expo", "TypeScript"],
-	"image": "/images/uploads/transact.jpg",
+	"image": "/images/uploads/transact.webp",
 	"imageFraming": "100 50 50",
 	"video": "/images/uploads/transact.mp4",
 	"visitUrl": ""

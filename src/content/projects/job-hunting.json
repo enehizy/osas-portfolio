@@ -4,7 +4,7 @@
 	"order": 2,
 	"description": "Comprehensive job search platform connecting candidates with opportunities in the tech industry.",
 	"technologies": ["React Native", "Expo", "TypeScript"],
-	"image": "/images/uploads/job-hunting.png",
+	"image": "/images/uploads/job-hunting.webp",
 	"imageFraming": "100 50 50",
 	"video": "/images/uploads/job-hunting-app.mp4",
 	"visitUrl": ""

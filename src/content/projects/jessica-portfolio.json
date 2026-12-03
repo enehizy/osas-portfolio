@@ -4,7 +4,7 @@
 	"order": 3,
 	"description": "Portfolio for a professional product designer.",
 	"technologies": ["Svelte", "TypeScript", "CSS"],
-	"image": "/images/uploads/jessica-porfolio.png",
+	"image": "/images/uploads/jessica-porfolio.webp",
 	"imageFraming": "100 50 50",
 	"video": "",
 	"visitUrl": "https://jessicatepu-portfolio.vercel.app/"
