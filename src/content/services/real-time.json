@@ -2,5 +2,6 @@
 	"title": "Real-time Features",
 	"order": 3,
 	"icon": "zap",
-	"description": "Implementing low-latency WebSockets, WebRTC, and event-driven architectures to power live chat, real-time dashboards, and instant bidirectional API data streaming."
+	"description": "Implementing low-latency WebSockets, WebRTC, and event-driven architectures to power live chat, real-time dashboards, and instant bidirectional API data streaming.",
+	"accent": "リアルタイム"
 }

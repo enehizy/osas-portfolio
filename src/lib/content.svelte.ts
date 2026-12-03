@@ -141,22 +141,16 @@ function buildHome(data: unknown) {
 		heroIntro: str(d.heroIntro),
 		heroProjectsButtonLabel: str(d.heroProjectsButtonLabel),
 		heroContactButtonLabel: str(d.heroContactButtonLabel),
-		statusLabel: str(d.statusLabel),
-		servicesVisible: Math.max(0, Math.floor(num(d.servicesVisible, 0))),
-		webVisible: Math.max(0, Math.floor(num(d.webVisible, 0))),
-		mobileVisible: Math.max(0, Math.floor(num(d.mobileVisible, 0))),
-		showAllLabel: str(d.showAllLabel, 'Show all'),
-		showLessLabel: str(d.showLessLabel, 'Show less'),
 		servicesAccent: str(d.servicesAccent),
-		webAccent: str(d.webAccent),
-		mobileAccent: str(d.mobileAccent),
+		projectsAccent: str(d.projectsAccent),
 		skillsAccent: str(d.skillsAccent),
 		aboutAccent: str(d.aboutAccent),
 		contactAccent: str(d.contactAccent),
 		servicesHeading: str(d.servicesHeading, 'Services'),
 		servicesCountLabel: str(d.servicesCountLabel),
-		webProjectsHeading: str(d.webProjectsHeading, 'Web Applications'),
-		mobileProjectsHeading: str(d.mobileProjectsHeading, 'Mobile Applications'),
+		servicesCtaLabel: str(d.servicesCtaLabel),
+		servicesTapLabel: str(d.servicesTapLabel),
+		projectsHeading: str(d.projectsHeading, 'Projects'),
 		webProjectLabel: str(d.webProjectLabel, 'Web Application'),
 		mobileProjectLabel: str(d.mobileProjectLabel, 'Mobile Application'),
 		technologiesLabel: str(d.technologiesLabel, 'Technologies'),
@@ -164,6 +158,7 @@ function buildHome(data: unknown) {
 		aboutHeading: str(d.aboutHeading, 'About Me'),
 		aboutParagraphs: strList(d.aboutParagraphs),
 		contactHeading: str(d.contactHeading),
+		contactNavLabel: str(d.contactNavLabel, 'Contact'),
 		contactText: str(d.contactText),
 		contactEmailButtonLabel: str(d.contactEmailButtonLabel, 'Send Email'),
 		contactGithubButtonLabel: str(d.contactGithubButtonLabel, 'GitHub')
@@ -252,6 +247,8 @@ export interface Service {
 	title: string;
 	description: string;
 	icon: ServiceIcon;
+	/** Short Japanese label that flashes on the domino when the knock hits it. */
+	accent: string;
 }
 
 function buildServices(entries: Record<string, Raw>): Service[] {
@@ -264,6 +261,7 @@ function buildServices(entries: Record<string, Raw>): Service[] {
 				title: str(d.title, 'Untitled service'),
 				description: str(d.description),
 				icon,
+				accent: str(d.accent),
 				order: num(d.order, 999),
 				sortName: str(d.title)
 			};
@@ -308,6 +306,24 @@ export const content = $state({
 	services: buildServices(raw.services),
 	skills: buildSkills(raw.skills)
 });
+
+/**
+ * The home page's sections that have something to show, in order, with the short label the
+ * header's navigation uses. Section numbers (01, 02…) follow this list.
+ */
+export function homeSections(): { id: string; label: string }[] {
+	const { home, services, projects, skills } = content;
+	return [
+		services.length && { id: 'services', label: home.servicesHeading },
+		(projects.web.length || projects.mobile.length) && {
+			id: 'projects',
+			label: home.projectsHeading
+		},
+		skills.length && { id: 'skills', label: home.skillsHeading },
+		home.aboutParagraphs.length && { id: 'about', label: home.aboutHeading },
+		{ id: 'contact', label: home.contactNavLabel }
+	].filter((s): s is { id: string; label: string } => !!s);
+}
 
 /** Every CMS collection / file that has a live preview. Keep in sync with static/admin/cms.js. */
 export const PREVIEW_KEYS = [

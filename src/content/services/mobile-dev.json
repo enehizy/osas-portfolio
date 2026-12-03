@@ -2,5 +2,6 @@
 	"title": "Mobile Development",
 	"order": 2,
 	"icon": "smartphone",
-	"description": "Creating production-ready iOS and Android apps using React Native and Expo, optimized for secure API authentication, offline-first data synchronization, and smooth client-to-server communication."
+	"description": "Creating production-ready iOS and Android apps using React Native and Expo, optimized for secure API authentication, offline-first data synchronization, and smooth client-to-server communication.",
+	"accent": "モバイル"
 }

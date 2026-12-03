@@ -12,11 +12,12 @@
 	},
 	"servicesSection": {
 		"servicesHeading": "Services",
-		"servicesCountLabel": "Offerings"
+		"servicesCountLabel": "Offerings",
+		"servicesTapLabel": "Tap to knock",
+		"servicesCtaLabel": "Start a project"
 	},
 	"projectsSection": {
-		"webProjectsHeading": "Web Applications",
-		"mobileProjectsHeading": "Mobile Applications",
+		"projectsHeading": "Projects",
 		"webProjectLabel": "Web Application",
 		"mobileProjectLabel": "Mobile Application",
 		"technologiesLabel": "Technologies"
@@ -34,24 +35,16 @@
 	},
 	"contactSection": {
 		"contactHeading": "Let's Work Together",
+		"contactNavLabel": "Contact",
 		"contactText": "I'm always interested in hearing about new projects and opportunities. Feel free to reach out!",
 		"contactEmailButtonLabel": "Send Email",
 		"contactGithubButtonLabel": "GitHub"
 	},
 	"hudSection": {
-		"statusLabel": "Systems online",
 		"servicesAccent": "サービス",
-		"webAccent": "ウェブ",
-		"mobileAccent": "モバイル",
+		"projectsAccent": "プロジェクト",
 		"skillsAccent": "スキル",
 		"aboutAccent": "プロフィール",
 		"contactAccent": "コンタクト"
-	},
-	"listsSection": {
-		"servicesVisible": 2,
-		"webVisible": 2,
-		"mobileVisible": 3,
-		"showAllLabel": "Show all",
-		"showLessLabel": "Show less"
 	}
 }
