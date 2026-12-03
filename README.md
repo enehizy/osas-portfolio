@@ -38,6 +38,12 @@ Each save in the CMS is a commit to `main`; the host then rebuilds the site.
 - A photo field `photo` gets framing with a sibling `photoFraming` field (`widget: framing`); render it with `FramedImage`.
 - Sveltia CMS rejects unknown config keys. Check new options against the schema of the pinned version (`ADMIN_CMS_VERSION` in `src/lib/server/cms/page.ts`).
 
+### Uploaded images and videos
+
+`npm run optimize-media` shrinks new uploads in `static/images/uploads`: JPG/PNG become WebP (1440px wide at most), and videos are re-encoded to compact MP4s that start playing straight away (needs `ffmpeg`, e.g. `brew install ffmpeg`). The original is replaced and the content JSON is updated to the new file name; add `-- --dry` to see what it would do first. Run it after pulling CMS uploads, then commit the result.
+
+It also runs before every build on Vercel, so uploads published from the CMS are optimized in production even if nobody ran it locally. Vercel has no `ffmpeg`, so there only images are converted. Videos are skipped until someone runs the command locally.
+
 ## How sign-in and saving work
 
 - **Sign-in:** passkeys only (Face ID, fingerprint, device PIN). No passwords and no GitHub accounts for editors. Passkeys only work on the domain they were created on.
