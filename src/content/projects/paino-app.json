@@ -1,9 +1,9 @@
 {
-	"name": "Paino Web App",
+	"name": "Piano Web App",
 	"kind": "web",
 	"order": 5,
-	"description": "Play the Paino omline",
-	"technologies": ["Reacte", "TypeScript", "CSS"],
+	"description": "Play the piano online.",
+	"technologies": ["React", "TypeScript", "CSS"],
 	"image": "/images/uploads/paino-app.png",
 	"imageFraming": "100 50 50",
 	"video": "",

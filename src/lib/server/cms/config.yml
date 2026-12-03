@@ -188,6 +188,12 @@ collections:
         widget: image
         required: false
         hint: Upload a square logo, or paste a link to one (devicon.dev has most tech logos).
+      - name: monoLogo
+        label: Single-colour logo
+        widget: boolean
+        required: false
+        default: false
+        hint: Turn on for a logo that is all one colour (black or white), like Expo. It is then drawn in the text colour so it shows in light and dark mode, and turns orange on hover.
 
   # --- Pages -------------------------------------------------------------------------------
   - name: pages
@@ -490,4 +496,4 @@ collections:
                 label: Footer text
                 widget: string
                 required: false
-                hint: The small line at the very bottom, e.g. “© 2025 …”.
+                hint: The small line at the very bottom. Write {year} where the current year should go, e.g. “© {year} …”; it updates itself every January.

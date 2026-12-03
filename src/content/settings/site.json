@@ -10,6 +10,6 @@
 		"linkedinUrl": "https://www.linkedin.com/in/osamudiame-enehizena"
 	},
 	"footer": {
-		"footerText": "© 2025 Osamudiame Enehizena. All rights reserved."
+		"footerText": "© {year} Osamudiame Enehizena. All rights reserved."
 	}
 }

@@ -380,6 +380,10 @@
 	.ticker:hover .ticker-track {
 		animation-play-state: paused;
 	}
+	/* one-colour skill logos take the colour of their background, through the logo's shape */
+	.mono-logo {
+		mask: var(--logo) center / contain no-repeat;
+	}
 
 	/* --- Scroll reveal (see the `reveal` action) --------------------------------------------- */
 	.reveal-init {
