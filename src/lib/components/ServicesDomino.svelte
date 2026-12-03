@@ -263,7 +263,7 @@
 </script>
 
 {#if services.length}
-	<section id="services" class="section" bind:this={section}>
+	<section id="services" class="section" data-calm bind:this={section}>
 		<div class="container">
 			<SectionHeader index={sectionIndex} {title} {accent} {progress}>
 				{#snippet meta()}

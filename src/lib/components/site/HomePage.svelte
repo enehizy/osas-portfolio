@@ -79,7 +79,7 @@
 					aria-hidden="true"
 				></div>
 				<div class="hud-panel hud-corners p-3" style="--corner: var(--accent)">
-					<div class="screen">
+					<div class="relative overflow-hidden bg-[#02040a]">
 						<FramedImage
 							src={home.heroImage}
 							alt={home.heroImageAlt}
@@ -150,11 +150,16 @@
 							class="group flex items-center gap-3 px-8"
 							aria-hidden={i >= content.skills.length ? 'true' : undefined}
 						>
-							{#if skill.logo}
+							{#if skill.logo && skill.monoLogo}
+								<span
+									class="mono-logo h-8 w-8 shrink-0 bg-muted-foreground transition-colors duration-300 group-hover:bg-accent [@media(hover:none)]:bg-foreground"
+									style="--logo: url({JSON.stringify(skill.logo)})"
+								></span>
+							{:else if skill.logo}
 								<img
 									src={skill.logo}
 									alt=""
-									class="h-8 w-8 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+									class="h-8 w-8 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:grayscale-0"
 									loading="lazy"
 								/>
 							{/if}

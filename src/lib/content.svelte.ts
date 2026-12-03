@@ -274,6 +274,8 @@ export interface Skill {
 	id: string;
 	name: string;
 	logo: string;
+	/** A one-colour logo (Expo, WebRTC…): drawn in the text colour so it shows in both themes. */
+	monoLogo: boolean;
 }
 
 function buildSkills(entries: Record<string, Raw>): Skill[] {
@@ -284,6 +286,7 @@ function buildSkills(entries: Record<string, Raw>): Skill[] {
 				id,
 				name: str(d.name),
 				logo: cleanUrl(d.logo),
+				monoLogo: d.monoLogo === true,
 				order: num(d.order, 999),
 				sortName: str(d.name)
 			};

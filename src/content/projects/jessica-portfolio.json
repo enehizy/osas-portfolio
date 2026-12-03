@@ -1,8 +1,8 @@
 {
-	"name": "Jessica-s Porfolio",
+	"name": "Jessica's Portfolio",
 	"kind": "web",
 	"order": 3,
-	"description": "Porfolio for a  Professional product Designer",
+	"description": "Portfolio for a professional product designer.",
 	"technologies": ["Svelte", "TypeScript", "CSS"],
 	"image": "/images/uploads/jessica-porfolio.png",
 	"imageFraming": "100 50 50",

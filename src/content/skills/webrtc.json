@@ -1,5 +1,6 @@
 {
 	"name": "WebRTC",
 	"order": 10,
-	"logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/webrtc/webrtc-original.svg"
+	"logo": "/images/uploads/skills/webrtc.svg",
+	"monoLogo": true
 }
