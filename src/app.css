@@ -82,6 +82,9 @@
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
+		/* Never let one wide element scroll the whole page sideways on a phone. clip (not
+		   hidden) keeps the sticky header working. */
+		overflow-x: clip;
 		font-family: var(--font-display);
 		font-size: 1.0625rem;
 		background-image:
@@ -92,6 +95,15 @@
 				transparent 70%
 			);
 		background-attachment: fixed;
+	}
+	/* Long words (names, "synchronization") break rather than push a narrow screen wide,
+	   e.g. with Android's larger text setting. */
+	h1,
+	h2,
+	h3,
+	h4,
+	p {
+		overflow-wrap: anywhere;
 	}
 	h1,
 	h2,
@@ -133,6 +145,17 @@
 	@media (min-width: 1024px) {
 		.container {
 			padding-inline: 3rem;
+		}
+	}
+
+	/* One vertical rhythm for every home-page section: the gap between two sections is
+	   always twice this. */
+	.section {
+		padding-block: 4rem;
+	}
+	@media (min-width: 768px) {
+		.section {
+			padding-block: 7rem;
 		}
 	}
 
@@ -253,6 +276,8 @@
 
 	/* --- Tags ----------------------------------------------------------------------------- */
 	.chip {
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;

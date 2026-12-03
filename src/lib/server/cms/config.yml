@@ -27,7 +27,7 @@ collections:
     label: Projects
     label_singular: Project
     icon: work
-    description: The apps in the “Web Applications” and “Mobile Applications” slideshows on the home page.
+    description: The apps in the “Projects” showcase on the home page, where one screen morphs between a browser and a phone.
     folder: src/content/projects
     extension: json
     format: json
@@ -54,18 +54,18 @@ collections:
         widget: select
         default: web
         options:
-          - label: Web Applications
+          - label: Web application
             value: web
-          - label: Mobile Applications
+          - label: Mobile application
             value: mobile
-        hint: Which slideshow this project appears in.
+        hint: Web apps appear in a browser window, mobile apps in a phone.
       - name: order
         label: Position
         widget: number
         value_type: int
         min: 1
         default: 99
-        hint: Lower numbers come first in the slideshow (1 = first).
+        hint: Lower numbers come first (1 = first). Web and mobile projects take turns in the showcase, each in this order.
       - name: description
         label: Description
         widget: text
@@ -99,13 +99,13 @@ collections:
         widget: string
         type: url
         required: false
-        hint: Optional. Adds a globe button that opens the live app, e.g. https://my-app.vercel.app/
+        hint: Optional. Adds a button under the screen that opens the live app, e.g. https://my-app.vercel.app/
 
   - name: services
     label: Services
     label_singular: Service
     icon: design_services
-    description: The numbered list of what you offer, under “Services”.
+    description: What you offer. Each one is a domino under “Services”; a knock runs through them in this order.
     folder: src/content/services
     extension: json
     format: json
@@ -126,7 +126,7 @@ collections:
         value_type: int
         min: 1
         default: 99
-        hint: Lower numbers come first (1 = top of the list).
+        hint: Lower numbers come first (1 = the first domino).
       - name: icon
         label: Icon
         widget: select
@@ -146,7 +146,12 @@ collections:
             value: layers
           - label: Server
             value: server
-        hint: The small icon on the right of the row.
+        hint: Shown on the domino, above the title.
+      - name: accent
+        label: Japanese label
+        widget: string
+        required: false
+        hint: Flashes on the domino when the knock hits it, e.g. ウェブ. Leave empty for none.
       - name: description
         label: Description
         widget: text
@@ -256,21 +261,28 @@ collections:
                 widget: string
                 required: false
                 hint: Shown top-right, e.g. “4 Offerings”. The number is counted for you.
+              - name: servicesTapLabel
+                label: Hint on the first domino
+                widget: string
+                required: false
+                hint: Shown until a visitor taps, e.g. “Tap to knock”. Leave empty for no hint.
+              - name: servicesCtaLabel
+                label: Button the last domino knocks
+                widget: string
+                required: false
+                hint: Under the dominoes, e.g. “Start a project”. It scrolls to Contact. Leave empty for no button.
           - name: projectsSection
-            label: Project slideshows
+            label: Projects showcase
             widget: object
             collapsed: true
             fields:
-              - name: webProjectsHeading
-                label: Web slideshow heading
+              - name: projectsHeading
+                label: Heading
                 widget: string
               - name: webProjectLabel
                 label: Small label on each web project
                 widget: string
                 hint: e.g. “Web Application”.
-              - name: mobileProjectsHeading
-                label: Mobile slideshow heading
-                widget: string
               - name: mobileProjectLabel
                 label: Small label on each mobile project
                 widget: string
@@ -311,6 +323,11 @@ collections:
               - name: contactHeading
                 label: Heading
                 widget: string
+              - name: contactNavLabel
+                label: Name in the top menu
+                widget: string
+                required: false
+                hint: The short word for this section in the header's menu, e.g. “Contact”. The other sections use their headings.
               - name: contactText
                 label: Text
                 widget: text
@@ -324,60 +341,18 @@ collections:
                 widget: string
                 hint: The button opens the GitHub link in Site settings.
 
-          - name: listsSection
-            label: Show all / show less
-            widget: object
-            collapsed: true
-            fields:
-              - name: servicesVisible
-                label: Services shown before “Show all”
-                widget: number
-                value_type: int
-                min: 0
-                default: 2
-                hint: 0 shows them all, with no button.
-              - name: webVisible
-                label: Web projects shown before “Show all”
-                widget: number
-                value_type: int
-                min: 0
-                default: 2
-                hint: 0 shows them all, with no button.
-              - name: mobileVisible
-                label: Mobile projects shown before “Show all”
-                widget: number
-                value_type: int
-                min: 0
-                default: 3
-                hint: 0 shows them all, with no button.
-              - name: showAllLabel
-                label: “Show all” button text
-                widget: string
-                hint: The number of items is added after it, e.g. “Show all (4)”.
-              - name: showLessLabel
-                label: “Show less” button text
-                widget: string
           - name: hudSection
             label: Sci-fi touches
             widget: object
             collapsed: true
             fields:
-              - name: statusLabel
-                label: Status light text
-                widget: string
-                required: false
-                hint: Next to the green blinking light in the top bar, e.g. “Systems online”.
               - name: servicesAccent
                 label: Small label by “Services”
                 widget: string
                 required: false
                 hint: The small Japanese-style labels by each heading, e.g. サービス. Leave any empty to hide it.
-              - name: webAccent
-                label: Small label by the web slideshow
-                widget: string
-                required: false
-              - name: mobileAccent
-                label: Small label by the mobile slideshow
+              - name: projectsAccent
+                label: Small label by “Projects”
                 widget: string
                 required: false
               - name: skillsAccent

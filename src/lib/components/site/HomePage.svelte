@@ -1,66 +1,30 @@
 <script lang="ts">
-	import {
-		ArrowDownRight,
-		Code,
-		FileText,
-		Globe,
-		Layers,
-		Mail,
-		Plug,
-		Server,
-		Smartphone,
-		X as Twitter,
-		Zap
-	} from '@lucide/svelte';
-	import type { Component } from 'svelte';
+	import { ArrowDownRight, FileText, Mail, X as Twitter } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import { decode, reveal } from '#lib/actions.ts';
 	import FramedImage from '#lib/components/FramedImage.svelte';
-	import ProjectGrid from '#lib/components/ProjectGrid.svelte';
+	import ProjectShowcase from '#lib/components/ProjectShowcase.svelte';
+	import ServicesDomino from '#lib/components/ServicesDomino.svelte';
 	import SectionHeader from '#lib/components/hud/SectionHeader.svelte';
-	import ShowMore from '#lib/components/hud/ShowMore.svelte';
 	import Github from '#lib/components/icons/Github.svelte';
 	import Linkedin from '#lib/components/icons/Linkedin.svelte';
-	import { content, type ServiceIcon } from '#lib/content.svelte.ts';
+	import { content, homeSections } from '#lib/content.svelte.ts';
 
 	/** The CMS preview shows every item, so edits are always visible. */
 	let { expandAll = false }: { expandAll?: boolean } = $props();
-	let servicesExpanded = $state(false);
-	const servicesOpen = $derived(expandAll || servicesExpanded);
-
-	const icons: Record<ServiceIcon, Component> = {
-		globe: Globe,
-		smartphone: Smartphone,
-		zap: Zap,
-		plug: Plug,
-		code: Code,
-		layers: Layers,
-		server: Server
-	};
-
 	const home = $derived(content.home);
 	const site = $derived(content.site);
 
 	// Section numbers follow the sections that are actually shown.
-	const sections = $derived(
-		[
-			content.services.length && 'services',
-			content.projects.web.length && 'web',
-			content.projects.mobile.length && 'mobile',
-			content.skills.length && 'skills',
-			home.aboutParagraphs.length && 'about',
-			'contact'
-		].filter(Boolean) as string[]
-	);
+	const sections = $derived(homeSections().map((s) => s.id));
 	const num = (name: string) => sections.indexOf(name) + 1;
-	const firstProjects = $derived(
-		content.projects.web.length ? '#web-projects' : '#mobile-projects'
-	);
 </script>
 
 <!-- Hero -------------------------------------------------------------------------------------->
-<section class="relative overflow-hidden pt-14 pb-20 md:pt-24 md:pb-32">
-	<div class="container grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+<section class="section relative overflow-hidden pt-14 md:pt-24">
+	<div
+		class="container grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16"
+	>
 		<div use:reveal>
 			{#if home.heroEyebrow}
 				<p class="kicker mb-6 flex items-center gap-3">
@@ -69,7 +33,7 @@
 				</p>
 			{/if}
 			<h1
-				class="text-glow text-[2.6rem] leading-[1.02] font-bold sm:text-6xl lg:text-7xl"
+				class="text-glow text-[clamp(2rem,11vw,2.6rem)] leading-[1.02] font-bold sm:text-6xl lg:text-7xl"
 				aria-label={home.heroHeading}
 			>
 				<span use:decode={home.heroHeading} aria-hidden="true">{home.heroHeading}</span>
@@ -85,9 +49,9 @@
 					{home.heroIntro}
 				</p>
 			{/if}
-			<div class="mt-10 flex flex-wrap gap-4">
+			<div class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
 				{#if home.heroProjectsButtonLabel && (content.projects.web.length || content.projects.mobile.length)}
-					<a href={firstProjects} class="btn btn-primary">
+					<a href="#projects" class="btn btn-primary">
 						{home.heroProjectsButtonLabel}
 						<ArrowDownRight class="h-4 w-4" />
 					</a>
@@ -147,131 +111,34 @@
 </section>
 
 <!-- Services ---------------------------------------------------------------------------------->
-{#if content.services.length}
-	<section id="services" class="py-20 md:py-28">
-		<div class="container">
-			<SectionHeader
-				index={num('services')}
-				title={home.servicesHeading}
-				accent={home.servicesAccent}
-			>
-				{#snippet meta()}
-					<p class="mono text-right text-xs tracking-[0.2em] text-muted-foreground uppercase">
-						<span class="text-3xl font-bold text-accent tabular-nums">
-							{String(content.services.length).padStart(2, '0')}
-						</span><br />{home.servicesCountLabel}
-					</p>
-				{/snippet}
-			</SectionHeader>
-
-			<div id="services-list" class="grid gap-5 md:grid-cols-2">
-				{#each content.services as service, index (service.id)}
-					{@const Icon = icons[service.icon]}
-					<article
-						class="hud-panel scan group relative overflow-hidden p-7 {!servicesOpen &&
-						home.servicesVisible &&
-						index >= home.servicesVisible
-							? 'hidden'
-							: ''} transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_0_50px_-18px_var(--glow)] md:p-9"
-						use:reveal={(index % 2) * 90}
-					>
-						<!-- top light bar -->
-						<span
-							class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-[0.15] bg-gradient-to-r from-accent to-signal transition-transform duration-500 group-hover:scale-x-100"
-							aria-hidden="true"
-						></span>
-						<!-- watermark number -->
-						<span
-							class="mono pointer-events-none absolute -right-3 -bottom-10 text-[9rem] leading-none font-bold text-transparent opacity-50 transition-opacity duration-500 select-none [-webkit-text-stroke:1px_var(--line-strong)] group-hover:opacity-100"
-							aria-hidden="true"
-						>
-							{String(index + 1).padStart(2, '0')}
-						</span>
-
-						<div class="relative">
-							<div class="mb-8 flex items-center justify-between">
-								<!-- hex icon -->
-								<span
-									class="relative grid h-16 w-16 place-items-center text-signal transition-colors duration-300 group-hover:text-accent"
-								>
-									<svg
-										class="absolute inset-0 h-full w-full"
-										viewBox="0 0 64 64"
-										fill="none"
-										aria-hidden="true"
-									>
-										<path
-											d="M32 3 57 17.5v29L32 61 7 46.5v-29L32 3Z"
-											stroke="currentColor"
-											stroke-width="1.5"
-											class="opacity-70"
-										/>
-										<path
-											d="M32 10 51 21v22L32 54 13 43V21L32 10Z"
-											fill="currentColor"
-											class="opacity-[0.08]"
-										/>
-									</svg>
-									<Icon class="relative h-6 w-6" />
-								</span>
-								<span
-									class="mono text-[0.65rem] tracking-[0.25em] text-muted-foreground uppercase"
-									aria-hidden="true"
-								>
-									mod.{String(index + 1).padStart(2, '0')}
-								</span>
-							</div>
-							<h3 class="mb-3 text-2xl font-bold md:text-[1.75rem]">{service.title}</h3>
-							<p class="max-w-md leading-relaxed text-muted-foreground">{service.description}</p>
-						</div>
-					</article>
-				{/each}
-			</div>
-			<ShowMore
-				bind:expanded={servicesExpanded}
-				total={content.services.length}
-				limit={expandAll ? 0 : home.servicesVisible}
-				controls="services-list"
-				sectionId="services"
-				showAllLabel={home.showAllLabel}
-				showLessLabel={home.showLessLabel}
-			/>
-		</div>
-	</section>
-{/if}
-
-<!-- Projects ---------------------------------------------------------------------------------->
-<ProjectGrid
-	projects={content.projects.web}
-	kind="web"
-	index={num('web')}
-	title={home.webProjectsHeading}
-	accent={home.webAccent}
-	sectionId="web-projects"
-	limit={expandAll ? 0 : home.webVisible}
-	showAllLabel={home.showAllLabel}
-	showLessLabel={home.showLessLabel}
-	typeLabel={home.webProjectLabel}
-	technologiesLabel={home.technologiesLabel}
+<ServicesDomino
+	services={content.services}
+	index={num('services')}
+	title={home.servicesHeading}
+	accent={home.servicesAccent}
+	countLabel={home.servicesCountLabel}
+	ctaLabel={home.servicesCtaLabel}
+	tapLabel={home.servicesTapLabel}
+	interactive={!expandAll}
 />
 
-<ProjectGrid
-	projects={content.projects.mobile}
-	kind="mobile"
-	index={num('mobile')}
-	title={home.mobileProjectsHeading}
-	accent={home.mobileAccent}
-	sectionId="mobile-projects"
-	limit={expandAll ? 0 : home.mobileVisible}
-	showAllLabel={home.showAllLabel}
-	showLessLabel={home.showLessLabel}
-	typeLabel={home.mobileProjectLabel}
+<!-- Projects ---------------------------------------------------------------------------------->
+<ProjectShowcase
+	web={content.projects.web}
+	mobile={content.projects.mobile}
+	index={num('projects')}
+	title={home.projectsHeading}
+	accent={home.projectsAccent}
+	sectionId="projects"
+	webLabel={home.webProjectLabel}
+	mobileLabel={home.mobileProjectLabel}
 	technologiesLabel={home.technologiesLabel}
+	autoplay={!expandAll}
 />
 
 <!-- Skills ------------------------------------------------------------------------------------>
 {#if content.skills.length}
-	<section id="skills" class="py-20 md:py-28">
+	<section id="skills" class="section">
 		<div class="container">
 			<SectionHeader index={num('skills')} title={home.skillsHeading} accent={home.skillsAccent} />
 		</div>
@@ -305,7 +172,7 @@
 
 <!-- About ------------------------------------------------------------------------------------->
 {#if home.aboutParagraphs.length}
-	<section id="about" class="py-20 md:py-28">
+	<section id="about" class="section">
 		<div class="container">
 			<SectionHeader index={num('about')} title={home.aboutHeading} accent={home.aboutAccent} />
 			<div class="hud-panel hud-corners mx-auto max-w-4xl" use:reveal>
@@ -318,7 +185,7 @@
 						<span class="h-2.5 w-2.5 bg-signal"></span>
 						<span class="h-2.5 w-2.5 bg-line-strong"></span>
 					</span>
-					<span class="tracking-[0.2em] uppercase">~/profile.log</span>
+					<span class="ml-4 min-w-0 truncate tracking-[0.2em] uppercase">~/profile.log</span>
 				</div>
 				<div class="space-y-6 p-6 text-lg leading-relaxed md:p-10 md:text-xl">
 					{#each home.aboutParagraphs as paragraph, i (i)}
@@ -335,7 +202,7 @@
 {/if}
 
 <!-- Contact ----------------------------------------------------------------------------------->
-<section id="contact" class="py-20 md:py-28">
+<section id="contact" class="section">
 	<div class="container">
 		<div
 			class="hud-panel hud-corners relative overflow-hidden px-6 py-16 text-center md:px-16 md:py-24"
