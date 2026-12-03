@@ -84,6 +84,7 @@
 							src={home.heroImage}
 							alt={home.heroImageAlt}
 							framing={home.heroImageFraming}
+							priority
 							class="aspect-[4/5] w-full saturate-[.85]"
 						/>
 						<div

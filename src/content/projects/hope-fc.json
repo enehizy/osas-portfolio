@@ -4,7 +4,7 @@
 	"order": 4,
 	"description": "Website for a youth football academy in Jeddo Okpe, Delta State, with trial booking via WhatsApp, training info and player profiles.",
 	"technologies": ["HTML", "CSS", "JavaScript", "Vite"],
-	"image": "/images/uploads/hope-fc.jpg",
+	"image": "/images/uploads/hope-fc.webp",
 	"imageFraming": "100 50 50",
 	"video": "",
 	"visitUrl": "https://hopefc.netlify.app/"

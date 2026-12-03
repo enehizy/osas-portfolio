@@ -4,7 +4,7 @@
 	"order": 5,
 	"description": "Play the piano online.",
 	"technologies": ["React", "TypeScript", "CSS"],
-	"image": "/images/uploads/paino-app.png",
+	"image": "/images/uploads/paino-app.webp",
 	"imageFraming": "100 50 50",
 	"video": "",
 	"visitUrl": "https://paino-xc29.vercel.app/"
