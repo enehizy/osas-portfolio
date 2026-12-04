@@ -149,7 +149,6 @@ function buildHome(data: unknown) {
 		servicesHeading: str(d.servicesHeading, 'Services'),
 		servicesCountLabel: str(d.servicesCountLabel),
 		servicesCtaLabel: str(d.servicesCtaLabel),
-		servicesTapLabel: str(d.servicesTapLabel),
 		projectsHeading: str(d.projectsHeading, 'Projects'),
 		webProjectLabel: str(d.webProjectLabel, 'Web Application'),
 		mobileProjectLabel: str(d.mobileProjectLabel, 'Mobile Application'),
@@ -247,7 +246,7 @@ export interface Service {
 	title: string;
 	description: string;
 	icon: ServiceIcon;
-	/** Short Japanese label that flashes on the domino when the knock hits it. */
+	/** Short Japanese label shown in the card's top corner. */
 	accent: string;
 }
 
