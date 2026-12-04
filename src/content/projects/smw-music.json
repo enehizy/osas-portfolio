@@ -1,11 +1,16 @@
 {
-	"name": "Slesh Music Worldwide",
-	"kind": "web",
-	"order": 2,
-	"description": "Website for an African music label showcasing its artists, releases, music videos and news, with a built-in CMS and admin dashboard secured by passkeys, plus a light/dark theme toggle.",
-	"technologies": ["SvelteKit", "TypeScript", "CSS", "WebAuthn"],
-	"image": "/images/uploads/smw-music.webp",
-	"imageFraming": "100 50 50",
-	"video": "",
-	"visitUrl": "https://smw-music.netlify.app/"
+  "name": "Slesh Music Worldwide",
+  "kind": "web",
+  "order": 2,
+  "description": "Website for an African music label showcasing its artists, releases, music videos and news, with a built-in CMS and admin dashboard secured by passkeys, plus a light/dark theme toggle.",
+  "technologies": [
+    "SvelteKit",
+    "TypeScript",
+    "CSS",
+    "WebAuthn"
+  ],
+  "image": "/images/uploads/smw-music.webp",
+  "imageFraming": "100 50 50",
+  "video": "",
+  "visitUrl": "https://sleshmusicworldwide.com/"
 }
