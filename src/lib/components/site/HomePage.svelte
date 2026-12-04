@@ -4,7 +4,7 @@
 	import { decode, reveal } from '#lib/actions.ts';
 	import FramedImage from '#lib/components/FramedImage.svelte';
 	import ProjectShowcase from '#lib/components/ProjectShowcase.svelte';
-	import ServicesDomino from '#lib/components/ServicesDomino.svelte';
+	import Services from '#lib/components/Services.svelte';
 	import SectionHeader from '#lib/components/hud/SectionHeader.svelte';
 	import Github from '#lib/components/icons/Github.svelte';
 	import Linkedin from '#lib/components/icons/Linkedin.svelte';
@@ -21,7 +21,7 @@
 </script>
 
 <!-- Hero -------------------------------------------------------------------------------------->
-<section class="section relative overflow-hidden pt-14 md:pt-24">
+<section class="section relative overflow-hidden pt-14 md:pt-24" data-fx="lens">
 	<div
 		class="container grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16"
 	>
@@ -112,15 +112,13 @@
 </section>
 
 <!-- Services ---------------------------------------------------------------------------------->
-<ServicesDomino
+<Services
 	services={content.services}
 	index={num('services')}
 	title={home.servicesHeading}
 	accent={home.servicesAccent}
 	countLabel={home.servicesCountLabel}
 	ctaLabel={home.servicesCtaLabel}
-	tapLabel={home.servicesTapLabel}
-	interactive={!expandAll}
 />
 
 <!-- Projects ---------------------------------------------------------------------------------->

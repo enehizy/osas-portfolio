@@ -105,7 +105,7 @@ collections:
     label: Services
     label_singular: Service
     icon: design_services
-    description: What you offer. Each one is a domino under “Services”; a knock runs through them in this order.
+    description: What you offer. Each one is a card under “Services”, in this order.
     folder: src/content/services
     extension: json
     format: json
@@ -126,7 +126,7 @@ collections:
         value_type: int
         min: 1
         default: 99
-        hint: Lower numbers come first (1 = the first domino).
+        hint: Lower numbers come first (1 = the first card).
       - name: icon
         label: Icon
         widget: select
@@ -146,12 +146,12 @@ collections:
             value: layers
           - label: Server
             value: server
-        hint: Shown on the domino, above the title.
+        hint: Shown on the card, above the title.
       - name: accent
         label: Japanese label
         widget: string
         required: false
-        hint: Flashes on the domino when the knock hits it, e.g. ウェブ. Leave empty for none.
+        hint: Shown in the card’s top corner, e.g. ウェブ. Leave empty for none.
       - name: description
         label: Description
         widget: text
@@ -267,16 +267,11 @@ collections:
                 widget: string
                 required: false
                 hint: Shown top-right, e.g. “4 Offerings”. The number is counted for you.
-              - name: servicesTapLabel
-                label: Hint on the first domino
-                widget: string
-                required: false
-                hint: Shown until a visitor taps, e.g. “Tap to knock”. Leave empty for no hint.
               - name: servicesCtaLabel
-                label: Button the last domino knocks
+                label: Button under the services
                 widget: string
                 required: false
-                hint: Under the dominoes, e.g. “Start a project”. It scrolls to Contact. Leave empty for no button.
+                hint: Under the cards, e.g. “Start a project”. It scrolls to Contact. Leave empty for no button.
           - name: projectsSection
             label: Projects showcase
             widget: object
