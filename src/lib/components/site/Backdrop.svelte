@@ -10,7 +10,10 @@
 	 * - solar wind everywhere else: the pointer's trail pushes grid and stars aside and they
 	 *   wobble back like jelly; a click on empty space sends out a flare;
 	 * - on scroll, the lens again, under the pointer (or the middle of the screen on touch),
-	 *   stronger the faster the page moves.
+	 *   stronger the faster the page moves, pulling space in a little and swirling it (one way
+	 *   scrolling down, the other way up);
+	 * - stars drift with the page as it scrolls, nearer ones faster, and smear into streaks that
+	 *   bend through the lens, longer the faster it moves.
 	 *
 	 * A section marked `data-calm` (none today) keeps the backdrop still. It only redraws while
 	 * something is moving. Hover follows mouse and pen only, as on touch screens it would fire on
@@ -24,10 +27,13 @@
 	const WIND = 130; // reach of each push in the solar wind
 	const FLARE = 260; // reach of a click flare
 	const STAR_DENSITY = 2600; // px² of screen per star
+	const PARALLAX = 0.15; // how far the nearest stars drift per px scrolled
+	const STREAK = 160; // longest star streak (px)
+	const STREAK_PER = 0.06; // streak length per px/s of scroll speed
 
 	type Mode = 'lens' | 'wind';
 	type Push = { x: number; y: number; s: number; r: number; t: number; flare: boolean };
-	type Star = { x: number; y: number; r: number; a: number; c: string };
+	type Star = { x: number; y: number; r: number; a: number; depth: number; c: string };
 
 	let canvas = $state<HTMLCanvasElement>();
 	// glow and stars get their own canvas so the backdrop's fade mask doesn't hide them lower down
@@ -49,6 +55,7 @@
 		let line = '';
 		let accent = [255, 122, 26];
 		let signal = [62, 230, 255];
+		const white = [255, 244, 230];
 		let starAlpha = 1;
 		let stars: Star[] = [];
 		let pushes: Push[] = [];
@@ -62,6 +69,8 @@
 		const lens = { x: 0, y: 0, scroll: 0, tscroll: 0 };
 		let lastScroll = scrollY;
 		let lastScrollAt = performance.now();
+		// scroll speed in px/s, signed (down is positive), eased toward a target that decays
+		const vel = { v: 0, tv: 0, dir: 1 };
 
 		function rgb(value: string, fallback: number[]) {
 			const hex = value.trim().replace('#', '');
@@ -88,6 +97,7 @@
 				y: rnd() * h,
 				r: rnd() < 0.2 ? 1.5 : 1,
 				a: 0.45 + rnd() * 0.55,
+				depth: 0.4 + rnd() * 0.6,
 				c: tints[Math.floor(rnd() * tints.length)]
 			}));
 		}
@@ -113,18 +123,27 @@
 
 		/** Where the point (x, y) of flat space is drawn, after every active effect bends it. */
 		function bend(x: number, y: number): [number, number] {
-			let dx = 0;
-			let dy = 0;
+			let bx = x;
+			let by = y;
 			const strength = lensOn();
 			if (strength > 0.002) {
 				const ex = x - lens.x;
 				const ey = y - lens.y;
 				const d = Math.hypot(ex, ey) + 0.001;
 				const e = LENS * strength;
-				const shift = Math.min(e * 2.2, (e * e) / d) * Math.exp(-d / (e * 5));
-				dx += (ex / d) * shift;
-				dy += (ey / d) * shift;
+				let r = d + Math.min(e * 2.2, (e * e) / d) * Math.exp(-d / (e * 5));
+				let th = Math.atan2(ey, ex);
+				// scrolling also pulls space in a little and swirls it with the scroll direction
+				const c = 0.3 * lens.scroll;
+				if (c > 0.002) {
+					r *= 1 - 0.5 * c * Math.exp(-d / (LENS * 3.2));
+					th += vel.dir * 1.1 * c * Math.exp(-d / (LENS * 2.6));
+				}
+				bx = lens.x + Math.cos(th) * r;
+				by = lens.y + Math.sin(th) * r;
 			}
+			let dx = 0;
+			let dy = 0;
 			for (const q of pushes) {
 				const ex = x - q.x;
 				const ey = y - q.y;
@@ -137,7 +156,7 @@
 				dx += (ex / d) * g;
 				dy += (ey / d) * g;
 			}
-			return [x + dx, y + dy];
+			return [bx + dx, by + dy];
 		}
 
 		function gridPath() {
@@ -175,9 +194,12 @@
 			p.x += (p.tx - p.x) * 0.18;
 			p.y += (p.ty - p.y) * 0.18;
 			for (const m of ['lens', 'wind'] as Mode[]) on[m] += (ton[m] - on[m]) * 0.08;
-			// the scroll lens fades out on its own once the page stops moving
-			lens.tscroll *= Math.pow(0.9, dt * 60);
+			// the scroll lens and the scroll speed fade out on their own once the page stops moving
+			const decay = Math.pow(0.9, dt * 60);
+			lens.tscroll *= decay;
 			lens.scroll += (lens.tscroll - lens.scroll) * 0.12;
+			vel.tv *= decay;
+			vel.v += (vel.tv - vel.v) * 0.2;
 			lens.x += ((mouse ? p.tx : w / 2) - lens.x) * 0.25;
 			lens.y += ((mouse ? p.ty : h * 0.45) - lens.y) * 0.25;
 			for (const q of pushes) q.t += dt;
@@ -223,10 +245,34 @@
 			}
 
 			if (starAlpha > 0) {
+				// stars drift with the page, the nearer ones faster
+				const off = reduced.matches ? 0 : scrollY * PARALLAX;
+				const sign = vel.v > 0 ? 1 : -1;
+				gtx!.lineCap = 'round';
 				for (const s of stars) {
-					const [x, y] = bend(s.x, s.y);
+					const sy = (((s.y - off * s.depth) % h) + h) % h;
+					const [x, y] = bend(s.x, sy);
 					// stars caught in the Einstein ring flare up
 					const caught = e > 1 && Math.abs(Math.hypot(x - lens.x, y - lens.y) - e) < 8;
+					gtx!.lineWidth = s.r;
+					// while scrolling, a fading tail behind it, bent through the lens
+					const len = Math.min(STREAK, Math.abs(vel.v) * STREAK_PER * s.depth);
+					if (len > 2) {
+						const near = Math.exp(-Math.hypot(x - lens.x, y - lens.y) / (LENS * 2.5));
+						gtx!.strokeStyle = near * strength > 0.25 ? rgba(white, 1) : s.c;
+						let ax = x;
+						let ay = y;
+						for (let k = 1; k <= 6; k++) {
+							const [bx, by] = bend(s.x, sy + sign * len * (k / 6));
+							gtx!.globalAlpha = starAlpha * (0.75 * s.a + 0.25) * (1 - (k - 1) / 6);
+							gtx!.beginPath();
+							gtx!.moveTo(ax, ay);
+							gtx!.lineTo(bx, by);
+							gtx!.stroke();
+							ax = bx;
+							ay = by;
+						}
+					}
 					gtx!.globalAlpha = caught ? 1 : starAlpha * s.a;
 					gtx!.fillStyle = caught ? rgba(accent, 1) : s.c;
 					const r = caught ? s.r + 0.8 : s.r;
@@ -237,7 +283,8 @@
 
 			const settling =
 				(['lens', 'wind'] as Mode[]).some((m) => Math.abs(ton[m] - on[m]) > 0.01) ||
-				lens.scroll > 0.005;
+				lens.scroll > 0.005 ||
+				Math.abs(vel.v) > 2;
 			const moving =
 				Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.5 ||
 				(strength > 0.01 && Math.abs(lens.x - p.tx) + Math.abs(lens.y - p.ty) > 0.5 && mouse);
@@ -307,14 +354,19 @@
 		function onScroll() {
 			const now = performance.now();
 			const dy = scrollY - lastScroll;
-			const dt = Math.max(16, now - lastScrollAt);
+			// after a pause, time the first step as if from the previous frame, not from the pause
+			const dt = Math.min(100, Math.max(16, now - lastScrollAt));
 			lastScroll = scrollY;
 			lastScrollAt = now;
 			if (reduced.matches) return;
-			lens.tscroll = Math.min(
-				1,
-				Math.max(lens.tscroll, ((Math.abs(dy) / dt) * 1000) / SCROLL_FULL)
-			);
+			const speed = (dy / dt) * 1000;
+			lens.tscroll = Math.min(1, Math.max(lens.tscroll, Math.abs(speed) / SCROLL_FULL));
+			if (dy) {
+				vel.dir = Math.sign(dy);
+				// keep the fastest recent speed, unless the page turned round
+				if (Math.abs(speed) > Math.abs(vel.tv) || Math.sign(speed) !== Math.sign(vel.tv))
+					vel.tv = speed;
+			}
 			// the page moved under a still pointer: pick up the section it is over now
 			if (mouse) focus(sectionMode(document.elementFromPoint(p.tx, p.ty)));
 			kick();
